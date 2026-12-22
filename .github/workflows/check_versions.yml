@@ -35,7 +35,7 @@ jobs:
         run: python scripts/check_versions.py
 
       - name: Commit and Push README Changes
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: update package status dashboard"
           file_pattern: README.md
