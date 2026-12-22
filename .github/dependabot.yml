@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # GitHub Actions: weekly, one grouped PR for minor/patch bumps, majors on their own.
+  # `cooldown` waits a few days before proposing a brand-new release (supply-chain hygiene);
+  # security updates are not delayed by it. Dependabot keeps SHA-pinned actions current
+  # (it rewrites the SHA and the version comment).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "ci"
